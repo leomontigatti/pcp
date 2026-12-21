@@ -70,7 +70,7 @@ secret scans; the GitGuardian app was removed on 2026-11-03. Dependabot proposes
 | Read the old system's database (a raw MySQL backup folder; never committed, never deployed) | `legacy-load <dir>`, then `echo '<sql>' \| uv run just legacy-sql`; `legacy-down` removes it |
 | Propose the catalog review CSVs (#26) from the loaded legacy database | `catalog-review <out-dir>`; its tests: `legacy-test` |
 | Move ADHOC/OCA addons forward | `bump-addons`, review the compare URLs, then `dev-rebuild` |
-| Create or update the GitHub labels in `.github/labels.json` | `labels-sync` |
+| Make the GitHub labels the shared set (`~/.agents/workflow/labels/`); `--dry-run` for the plan | `labels-sync [--dry-run]` |
 
 ## Agent hooks
 
