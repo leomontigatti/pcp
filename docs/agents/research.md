@@ -20,5 +20,5 @@ localization.
 - PyPI's JSON API for a Python package.
 
 Odoo's source at the pinned commit counts as code, not docs: when it and a doc disagree, the source
-is what runs. A finding a later decision will cite goes in `docs/research/<kebab-name>.md`, as
-[issue-tracker.md](issue-tracker.md#research-tickets) says.
+is what runs. A finding a later decision will cite goes in `docs/research/<kebab-name>.md`, with the source URL
+beside each claim, in a branch that goes through a PR like any other change.

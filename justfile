@@ -136,9 +136,9 @@ legacy-down:
     [[ -z $left ]] || { echo "{{ legacy }} is still there; data kept" >&2; exit 1; }
     rm -rf prototype/.dev/legacy
 
-# Create or update the GitHub labels in .github/labels.json (idempotent; needs gh and jq)
-labels-sync:
-    jq -r '.groups[][] | [.name, .color, .description] | @tsv' .github/labels.json | while IFS=$'\t' read -r name color description; do gh label create "$name" --color "$color" --description "$description" --force; done
+# Make the GitHub labels the shared set (~/.agents/workflow/labels/README.md); --dry-run prints the plan
+labels-sync *args:
+    python3 -I ~/.agents/workflow/labels/sync.py {{ args }}
 
 # Move addons pins in prototype/repos.txt to branch heads (all, or the named repos)
 bump-addons *names:
